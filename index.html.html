@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammad Anas — Financial Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1628;
+    --navy-mid: #132039;
+    --navy-light: #1B2D4A;
+    --accent: #3B82F6;
+    --accent-glow: #60A5FA;
+    --white: #FFFFFF;
+    --off-white: #F8FAFC;
+    --gray-50: #F1F5F9;
+    --gray-100: #E2E8F0;
+    --gray-200: #CBD5E1;
+    --gray-400: #94A3B8;
+    --gray-500: #64748B;
+    --gray-600: #475569;
+    --gray-700: #334155;
+    --serif: 'DM Serif Display', Georgia, serif;
+    --sans: 'Outfit', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--white);
+    color: var(--navy);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ========== NAVIGATION ========== */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 1.2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(10,22,40,0.06);
+    transition: all 0.4s ease;
+  }
+
+  nav.scrolled {
+    padding: 0.8rem 3rem;
+    box-shadow: 0 4px 30px rgba(10,22,40,0.06);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    color: var(--navy);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span {
+    color: var(--accent);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--gray-600);
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover { color: var(--navy); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--navy) !important;
+    color: var(--white) !important;
+    padding: 0.6rem 1.5rem !important;
+    border-radius: 100px !important;
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+    transition: all 0.3s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--accent) !important;
+    transform: translateY(-1px);
+  }
+
+  .nav-cta::after { display: none !important; }
+
+  /* Mobile menu */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 1001;
+  }
+  .hamburger span {
+    width: 24px; height: 2px;
+    background: var(--navy);
+    transition: all 0.3s;
+  }
+
+  /* ========== HERO ========== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+    background: var(--white);
+  }
+
+  .hero-bg-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(10,22,40,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10,22,40,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent);
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent);
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.12;
+    animation: orbFloat 12s ease-in-out infinite;
+  }
+
+  .hero-orb-1 {
+    width: 500px; height: 500px;
+    background: var(--accent);
+    top: -10%; right: -5%;
+  }
+
+  .hero-orb-2 {
+    width: 350px; height: 350px;
+    background: #818CF8;
+    bottom: 10%; left: -5%;
+    animation-delay: -4s;
+  }
+
+  @keyframes orbFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -20px) scale(1.05); }
+    66% { transform: translate(-20px, 15px) scale(0.95); }
+  }
+
+  .hero-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--gray-50);
+    border: 1px solid var(--gray-100);
+    padding: 0.5rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--gray-600);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease forwards;
+    opacity: 0;
+  }
+
+  .hero-tag .dot {
+    width: 7px; height: 7px;
+    background: #22C55E;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 6.5vw, 5.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--navy);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease 0.15s forwards;
+    opacity: 0;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1.18rem;
+    line-height: 1.7;
+    color: var(--gray-600);
+    max-width: 580px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.8s ease 0.3s forwards;
+    opacity: 0;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s ease 0.45s forwards;
+    opacity: 0;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--navy);
+    color: var(--white);
+    padding: 1rem 2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+    letter-spacing: 0.02em;
+    transition: all 0.35s ease;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(59,130,246,0.25);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: transparent;
+    color: var(--navy);
+    padding: 1rem 2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+    letter-spacing: 0.02em;
+    border: 1.5px solid var(--gray-200);
+    transition: all 0.35s ease;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--navy);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--gray-100);
+    animation: fadeUp 0.8s ease 0.6s forwards;
+    opacity: 0;
+  }
+
+  .stat-item {
+    text-align: left;
+  }
+
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    color: var(--navy);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .stat-num span {
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: 0.82rem;
+    color: var(--gray-500);
+    margin-top: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ========== SECTIONS ========== */
+  section {
+    padding: 7rem 3rem;
+  }
+
+  .section-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--navy);
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    line-height: 1.15;
+  }
+
+  .section-desc {
+    font-size: 1.05rem;
+    color: var(--gray-500);
+    max-width: 550px;
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 3.5rem;
+  }
+
+  /* ========== ABOUT ========== */
+  .about {
+    background: var(--off-white);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--gray-600);
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .about-highlights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+  }
+
+  .highlight-card {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: all 0.35s ease;
+  }
+
+  .highlight-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 8px 30px rgba(59,130,246,0.08);
+    transform: translateY(-3px);
+  }
+
+  .highlight-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent), #818CF8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+  }
+
+  .highlight-card h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+
+  .highlight-card p {
+    font-size: 0.82rem;
+    color: var(--gray-500);
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  /* ========== EXPERIENCE ========== */
+  .experience-timeline {
+    position: relative;
+    padding-left: 3rem;
+  }
+
+  .experience-timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--gray-200));
+    border-radius: 2px;
+  }
+
+  .exp-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding: 2rem;
+    background: var(--off-white);
+    border: 1px solid var(--gray-100);
+    border-radius: 16px;
+    transition: all 0.35s ease;
+  }
+
+  .exp-item:hover {
+    border-color: var(--accent);
+    box-shadow: 0 8px 30px rgba(59,130,246,0.06);
+    transform: translateX(6px);
+  }
+
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -2.65rem;
+    top: 2.2rem;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 3px solid var(--accent);
+    z-index: 2;
+  }
+
+  .exp-item:first-child::before {
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(59,130,246,0.15);
+  }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .exp-role {
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+
+  .exp-company {
+    font-size: 0.95rem;
+    color: var(--accent);
+    font-weight: 600;
+    margin-top: 0.2rem;
+  }
+
+  .exp-meta {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .exp-date, .exp-loc {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--white);
+    padding: 0.35rem 0.8rem;
+    border-radius: 100px;
+    border: 1px solid var(--gray-100);
+  }
+
+  .exp-bullets {
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .exp-bullets li {
+    font-size: 0.9rem;
+    color: var(--gray-600);
+    line-height: 1.6;
+    padding-left: 1.2rem;
+    position: relative;
+    font-weight: 300;
+  }
+
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* ========== SKILLS ========== */
+  .skills-section {
+    background: var(--navy);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skills-section .section-label { color: var(--accent-glow); }
+  .skills-section .section-title { color: var(--white); }
+  .skills-section .section-desc { color: var(--gray-400); }
+
+  .skills-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,0.03) 1px, transparent 0);
+    background-size: 40px 40px;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .skill-category {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.35s ease;
+  }
+
+  .skill-category:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(59,130,246,0.3);
+    transform: translateY(-4px);
+  }
+
+  .skill-cat-title {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent-glow);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .skill-tag {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 0.4rem 0.9rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    color: var(--gray-200);
+    font-weight: 400;
+    transition: all 0.3s ease;
+  }
+
+  .skill-tag:hover {
+    background: rgba(59,130,246,0.15);
+    border-color: var(--accent);
+    color: var(--white);
+  }
+
+  /* ========== PROJECTS ========== */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--off-white);
+    border: 1px solid var(--gray-100);
+    border-radius: 20px;
+    padding: 2.2rem;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), #818CF8);
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+
+  .project-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 15px 40px rgba(59,130,246,0.08);
+    transform: translateY(-5px);
+  }
+
+  .project-card:hover::before { opacity: 1; }
+
+  .project-year {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.8rem;
+  }
+
+  .project-card h3 {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    color: var(--navy);
+    margin-bottom: 0.8rem;
+    line-height: 1.3;
+  }
+
+  .project-card p {
+    font-size: 0.88rem;
+    color: var(--gray-500);
+    line-height: 1.65;
+    font-weight: 300;
+    margin-bottom: 1.2rem;
+  }
+
+  .project-metrics {
+    display: flex;
+    gap: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--gray-100);
+  }
+
+  .metric {
+    text-align: left;
+  }
+
+  .metric-val {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    color: var(--navy);
+  }
+
+  .metric-label {
+    font-size: 0.72rem;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 0.15rem;
+  }
+
+  /* ========== EDUCATION ========== */
+  .edu-section {
+    background: var(--off-white);
+  }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    background: var(--white);
+    border: 1px solid var(--gray-100);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all 0.35s ease;
+  }
+
+  .edu-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+
+  .edu-card .edu-type {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+  }
+
+  .edu-card h3 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+
+  .edu-card .edu-inst {
+    font-size: 0.9rem;
+    color: var(--gray-500);
+    font-weight: 400;
+  }
+
+  /* ========== CONTACT ========== */
+  .contact {
+    background: var(--navy);
+    color: var(--white);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact .section-title { color: var(--white); }
+
+  .contact-orb {
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: var(--accent);
+    filter: blur(120px);
+    opacity: 0.08;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .contact-inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 1.5rem 2.2rem;
+    text-decoration: none;
+    color: var(--white);
+    transition: all 0.35s ease;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-width: 240px;
+  }
+
+  .contact-card:hover {
+    background: rgba(59,130,246,0.1);
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+
+  .contact-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .contact-card .label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--gray-400);
+    margin-bottom: 0.15rem;
+  }
+
+  .contact-card .value {
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+
+  /* ========== FOOTER ========== */
+  footer {
+    padding: 2rem 3rem;
+    background: var(--navy);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--gray-500);
+    font-size: 0.8rem;
+  }
+
+  footer .logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--white);
+  }
+
+  /* ========== SCROLL ANIMATIONS ========== */
+  .reveal {
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .reveal.hidden {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Stagger children */
+  .stagger-children > .reveal:nth-child(1) { transition-delay: 0s; }
+  .stagger-children > .reveal:nth-child(2) { transition-delay: 0.1s; }
+  .stagger-children > .reveal:nth-child(3) { transition-delay: 0.2s; }
+  .stagger-children > .reveal:nth-child(4) { transition-delay: 0.3s; }
+  .stagger-children > .reveal:nth-child(5) { transition-delay: 0.4s; }
+  .stagger-children > .reveal:nth-child(6) { transition-delay: 0.5s; }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 1024px) {
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--white);
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      z-index: 1000;
+    }
+
+    .nav-links.open a {
+      font-size: 1.2rem;
+    }
+
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+    .stat-num { font-size: 2rem; }
+
+    .skills-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .edu-grid { grid-template-columns: 1fr; }
+
+    .experience-timeline { padding-left: 2rem; }
+
+    .contact-links { flex-direction: column; align-items: center; }
+
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Mohammad<span>.</span>Anas</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span class="dot"></span> Available for Opportunities — UAE
+    </div>
+    <h1>Turning Numbers<br>Into <em>Strategy</em></h1>
+    <p class="hero-sub">Financial Analyst with 10+ years of expertise in Budgeting, Forecasting, Variance Analysis, Financial Modeling, ERP Implementation, P&L & Balance Sheet, Financial Reporting, Month-End & Year-End Closures, AR/AP, and Reconciliation across multinational environments.</p>
+
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">
+        Let's Connect
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#experience" class="btn-secondary">
+        View Experience
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">10<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">6<span>+</span></div>
+        <div class="stat-label">ERP Systems</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">55<span>%</span></div>
+        <div class="stat-label">Error Reduction</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">30<span>%</span></div>
+        <div class="stat-label">Faster Close</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-label">// About Me</div>
+        <h2 class="section-title reveal">More Than Just<br>the Numbers</h2>
+        <p class="reveal">I'm a Finance professional with 10+ years of hands-on experience in Budgeting, Forecasting, Variance Analysis, Financial Modeling, ERP Implementation, P&L & Balance Sheet, Financial Reporting, Month-End & Year-End Closures, Accounts Receivable, Accounts Payable, and Reconciliation. I thrive at the intersection of data, systems, and strategy — spanning global hospitality, IT services, and retail industries.</p>
+        <p class="reveal">From implementing ERP systems in the jewellery retail sector to automating financial reports that cut month-end close time by 30%, I believe the best financial analysts don't just report the past — they help shape the future. My deep expertise in full-cycle accounting and closures ensures accuracy and compliance at every stage.</p>
+        <p class="reveal">Currently based in the UAE, I'm passionate about leveraging technology to transform finance operations and deliver insights that drive real business impact across organizations.</p>
+      </div>
+      <div class="about-highlights stagger-children">
+        <div class="highlight-card reveal">
+          <div class="highlight-icon">📊</div>
+          <h4>Process Automation</h4>
+          <p>Identifying inefficiencies and building automated solutions that save time and improve accuracy.</p>
+        </div>
+        <div class="highlight-card reveal">
+          <div class="highlight-icon">🧠</div>
+          <h4>Analytical Thinking</h4>
+          <p>Interpreting complex data to uncover insights that drive informed decisions.</p>
+        </div>
+        <div class="highlight-card reveal">
+          <div class="highlight-icon">🤝</div>
+          <h4>Cross-functional</h4>
+          <p>Effective collaboration with technical and non-technical stakeholders alike.</p>
+        </div>
+        <div class="highlight-card reveal">
+          <div class="highlight-icon">⚡</div>
+          <h4>Adaptability</h4>
+          <p>Quick to learn new tools and methods aligned with evolving business needs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">// Career Journey</div>
+    <h2 class="section-title reveal">Professional Experience</h2>
+    <p class="section-desc reveal">10+ years building financial expertise in AR/AP, reconciliation, closures, and reporting — from global hospitality to jewellery retail and IT services.</p>
+
+    <div class="experience-timeline">
+      <!-- Meena -->
+      <div class="exp-item reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Financial Analyst</div>
+            <div class="exp-company">Meena Jewellers FZCO</div>
+          </div>
+          <div class="exp-meta">
+            <span class="exp-date">2024 – Present</span>
+            <span class="exp-loc">Dubai, UAE</span>
+          </div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Prepared rolling cash flow forecasts and monitored bullion purchases against financial records through ERP</li>
+          <li>Consolidated financial data and delivered monthly performance reports for management</li>
+          <li>Prepared daily reports comparing actual gold positions against forecasts for hedging decisions</li>
+          <li>Led ERP implementation, streamlining bullion, old gold, and inventory workflows</li>
+          <li>Coordinated with procurement, sales, and operations to align financial planning</li>
+        </ul>
+      </div>
+
+      <!-- IHG 1 -->
+      <div class="exp-item reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Specialist Financial Accounting</div>
+            <div class="exp-company">IHG Hotels & Resorts</div>
+          </div>
+          <div class="exp-meta">
+            <span class="exp-date">2022 – 2024</span>
+            <span class="exp-loc">India</span>
+          </div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Reviewed monthly actuals and prepared variance analysis and performance reports</li>
+          <li>Consolidated financial data across business units; managed interbranch and FX reporting</li>
+          <li>Managed invoice validation, collections planning, and receivables analysis</li>
+          <li>Supported treasury operations including global wire and ACH payments</li>
+          <li>Contributed to process improvements and system optimization initiatives</li>
+        </ul>
+      </div>
+
+      <!-- Wipro -->
+      <div class="exp-item reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Assistant Manager</div>
+            <div class="exp-company">Wipro</div>
+          </div>
+          <div class="exp-meta">
+            <span class="exp-date">2022</span>
+            <span class="exp-loc">India</span>
+          </div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Analyzed monthly financial reports to identify trends, variances, and improvements</li>
+          <li>Trained teams on new reporting templates and procedures</li>
+          <li>Coordinated cross-departmental data gathering for monthly reporting</li>
+        </ul>
+      </div>
+
+      <!-- IHG 2 -->
+      <div class="exp-item reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Senior Analyst</div>
+            <div class="exp-company">IHG Hotels & Resorts</div>
+          </div>
+          <div class="exp-meta">
+            <span class="exp-date">2019 – 2022</span>
+            <span class="exp-loc">India</span>
+          </div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Achieved zero discrepancies in monthly bank reconciliations</li>
+          <li>Created macro reports for management, aiding decision-making</li>
+          <li>Posted month-end journals for AMER region, reconciled accounts & prepared FX entries</li>
+          <li>Collaborated with treasury team on Wire/ACH payments for global teams</li>
+        </ul>
+      </div>
+
+      <!-- EXL -->
+      <div class="exp-item reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Analyst</div>
+            <div class="exp-company">EXL Service</div>
+          </div>
+          <div class="exp-meta">
+            <span class="exp-date">2018 – 2019</span>
+            <span class="exp-loc">India</span>
+          </div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Managed AP/AR tasks, invoice processing, accruals, and month-end activities</li>
+          <li>Reconciled balance sheets and prepared journal entries and control schedules</li>
+        </ul>
+      </div>
+
+      <!-- Opera -->
+      <div class="exp-item reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Analyst</div>
+            <div class="exp-company">Opera Gratia Private Limited</div>
+          </div>
+          <div class="exp-meta">
+            <span class="exp-date">2016 – 2017</span>
+            <span class="exp-loc">India</span>
+          </div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Prepared Balance Sheets, P&L Statements, and Cash Flow statements</li>
+          <li>Reconciled bank statements and ledger accounts across branches</li>
+          <li>Supported daily accounting operations including billing and payment processing</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="skills-bg-pattern"></div>
+  <div class="section-inner">
+    <div class="section-label">// Toolkit</div>
+    <h2 class="section-title reveal">Skills & Expertise</h2>
+    <p class="section-desc reveal">A comprehensive toolkit built across multinational finance operations, ERP platforms, and data analytics.</p>
+
+    <div class="skills-grid stagger-children">
+      <div class="skill-category reveal">
+        <div class="skill-cat-title">Financial Core</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Budgeting & Forecasting</span>
+          <span class="skill-tag">Variance Analysis</span>
+          <span class="skill-tag">Financial Modelling</span>
+          <span class="skill-tag">ERP Implementation</span>
+          <span class="skill-tag">P&L Management</span>
+          <span class="skill-tag">Balance Sheet Review</span>
+          <span class="skill-tag">Financial Reporting</span>
+          <span class="skill-tag">Month-End Closure</span>
+          <span class="skill-tag">Year-End Closure</span>
+          <span class="skill-tag">Accounts Receivable (AR)</span>
+          <span class="skill-tag">Accounts Payable (AP)</span>
+          <span class="skill-tag">Bank Reconciliation</span>
+          <span class="skill-tag">Consolidation</span>
+          <span class="skill-tag">Cash Flow Management</span>
+          <span class="skill-tag">Working Capital</span>
+          <span class="skill-tag">Revenue & Cost Analysis</span>
+          <span class="skill-tag">Journal Entries</span>
+          <span class="skill-tag">Accruals & Provisions</span>
+          <span class="skill-tag">IFRS</span>
+          <span class="skill-tag">VAT / GST</span>
+        </div>
+      </div>
+      <div class="skill-category reveal">
+        <div class="skill-cat-title">ERP & Systems</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Oracle</span>
+          <span class="skill-tag">NetSuite</span>
+          <span class="skill-tag">PeopleSoft</span>
+          <span class="skill-tag">SAP</span>
+          <span class="skill-tag">Kyriba</span>
+          <span class="skill-tag">HighRadius</span>
+          <span class="skill-tag">Essbase</span>
+          <span class="skill-tag">QuickBooks</span>
+          <span class="skill-tag">Tally</span>
+          <span class="skill-tag">Synerics</span>
+        </div>
+      </div>
+      <div class="skill-category reveal">
+        <div class="skill-cat-title">Analytics & Reporting</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Excel (Advanced)</span>
+          <span class="skill-tag">VBA</span>
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">Dashboards</span>
+          <span class="skill-tag">Financial Modelling</span>
+          <span class="skill-tag">Process Automation</span>
+          <span class="skill-tag">Data Analysis</span>
+          <span class="skill-tag">PowerPoint</span>
+          <span class="skill-tag">MIS Reporting</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">// Impact</div>
+    <h2 class="section-title reveal">Key Projects</h2>
+    <p class="section-desc reveal">Delivering measurable results through ERP implementation, automation, and process optimization.</p>
+
+    <div class="projects-grid stagger-children">
+      <div class="project-card reveal">
+        <div class="project-year">2024 – Present · UAE</div>
+        <h3>ERP Implementation in Jewellery Retail</h3>
+        <p>Led end-to-end ERP implementation for a jewellery retailer, streamlining bullion, old gold, and inventory workflows while enabling real-time financial reporting aligned with physical gold transactions.</p>
+        <div class="project-metrics">
+          <div class="metric">
+            <div class="metric-val">55%</div>
+            <div class="metric-label">Error Reduction</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">75%</div>
+            <div class="metric-label">Inventory Accuracy</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-year">2021 – 2024 · India</div>
+        <h3>HighRadius Automation</h3>
+        <p>Led the implementation of HighRadius automation solutions, analyzing processes and optimizing workflows to dramatically improve auto-application rates and operational efficiency.</p>
+        <div class="project-metrics">
+          <div class="metric">
+            <div class="metric-val">50-55%</div>
+            <div class="metric-label">Auto-Apply Rate</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-year">2023 · India</div>
+        <h3>Automated Management Report</h3>
+        <p>Created a comprehensive automated management report from scratch, delivering real-time insights into key financial metrics for data-driven decision making.</p>
+        <div class="project-metrics">
+          <div class="metric">
+            <div class="metric-val">Real-time</div>
+            <div class="metric-label">Insights Delivery</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal">
+        <div class="project-year">2020 · India</div>
+        <h3>Automated Month-End Reports</h3>
+        <p>Developed automated Excel templates for FX and journal reports, standardizing processes that significantly accelerated the financial close cycle.</p>
+        <div class="project-metrics">
+          <div class="metric">
+            <div class="metric-val">30%</div>
+            <div class="metric-label">Faster Close</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="edu-section" id="education">
+  <div class="section-inner">
+    <div class="section-label">// Foundation</div>
+    <h2 class="section-title reveal">Education & Certification</h2>
+
+    <div class="edu-grid stagger-children">
+      <div class="edu-card reveal">
+        <div class="edu-type">Degree</div>
+        <h3>Bachelor of Commerce (Honours)</h3>
+        <div class="edu-inst">Delhi University · 2016</div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-type">Certification</div>
+        <h3>Investment Banking & Financial Modelling</h3>
+        <div class="edu-inst">The Wallstreet School</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-orb"></div>
+  <div class="contact-inner section-inner">
+    <div class="section-label">// Let's Talk</div>
+    <h2 class="section-title reveal" style="font-size: clamp(2rem, 5vw, 3.5rem);">Ready to Add Value<br>to Your Team?</h2>
+
+    <div class="contact-links">
+      <a href="mailto:manasuae22@gmail.com" class="contact-card reveal">
+        <div class="contact-icon">✉</div>
+        <div>
+          <div class="label">Email</div>
+          <div class="value">manasuae22@gmail.com</div>
+        </div>
+      </a>
+      <a href="tel:+971522688597" class="contact-card reveal">
+        <div class="contact-icon">📱</div>
+        <div>
+          <div class="label">Phone</div>
+          <div class="value">+971-522688597</div>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/mohammad-anas-75ab12134" target="_blank" class="contact-card reveal">
+        <div class="contact-icon">in</div>
+        <div>
+          <div class="label">LinkedIn</div>
+          <div class="value">Mohammad Anas</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Mohammad<span style="color:var(--accent)">.</span>Anas</div>
+  <div>© 2026 Mohammad Anas. Financial Analyst, UAE.</div>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Close menu on link click
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // Scroll reveal - hide first, then reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  
+  // Only hide elements that are below the fold
+  revealEls.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top > window.innerHeight) {
+      el.classList.add('hidden');
+    }
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.remove('hidden');
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px -20px 0px' });
+
+  revealEls.forEach(el => observer.observe(el));
+
+  // Smooth counter animation for hero stats
+  function animateCounters() {
+    const stats = document.querySelectorAll('.stat-num');
+    stats.forEach(stat => {
+      const text = stat.textContent;
+      const num = parseInt(text);
+      if (isNaN(num)) return;
+
+      let current = 0;
+      const increment = num / 40;
+      const suffix = text.replace(/[0-9]/g, '');
+
+      const timer = setInterval(() => {
+        current += increment;
+        if (current >= num) {
+          current = num;
+          clearInterval(timer);
+        }
+        stat.innerHTML = Math.floor(current) + '<span>' + suffix + '</span>';
+      }, 30);
+    });
+  }
+
+  // Trigger counter animation when hero is visible
+  const heroObserver = new Int
